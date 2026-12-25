@@ -155,3 +155,79 @@ $totalWeeks = getTotalWeeks($allCourses);
 
                 <section>
                     <h2>Beginner Courses</h2>
+                                        <div class="cards">
+                        <?php foreach ($beginnerCourses as $course): ?>
+                            <article class="card">
+                                <h3><?= htmlspecialchars($course["title"]) ?></h3>
+                                <p><?= htmlspecialchars($course["description"]) ?></p>
+                                <p>Duration: <?= formatDuration((int) $course["category"]["Length"]) ?></p>
+                            </article>
+                        <?php endforeach; ?>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Course at a Glance</h2>
+                    <ul>
+                        <?php foreach ($courseSummaries as $summary): ?>
+                            <li><?= htmlspecialchars($summary) ?></li>
+                        <?php endforeach; ?>
+                    </ul>
+                    <p><strong>Total study time:</strong> <?= (int) $totalWeeks ?> weeks</p>
+                </section>
+
+                <section id="resources">
+                    <h2>Learning Resources</h2>
+                    <ul>
+                        <li><a href="https://www.w3schools.com/html/">HTML Tutorials</a></li>
+                        <li><a href="https://www.w3schools.com/css/">CSS Tutorials</a></li>
+                        <li><a href="https://www.w3schools.com/sql/">SQL Tutorials</a></li>
+                    </ul>
+                </section>
+
+                <section id="media">
+                    <h2>Learning Media</h2>
+                    <figure>
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800"
+                             alt="Student learning programming">
+                        <figcaption>Learning programming and technology</figcaption>
+                    </figure>
+
+                    <h3>Video Learning</h3>
+                    <video controls width="100%">
+                        <source src="hotairballoons.mp4" type="video/mp4">
+                        Your browser does not support video.
+                    </video>
+
+                    <h3>Audio Learning</h3>
+                    <audio controls>
+                        <source src="audio.mp3" type="audio/mpeg">
+                        Your browser does not support audio.
+                    </audio>
+                </section>
+
+            </div>
+
+            <aside>
+                <h2>Study Tips</h2>
+                <ul>
+                    <li>Make a daily study schedule.</li>
+                    <li>Take short breaks.</li>
+                    <li>Practice coding regularly.</li>
+                    <li>Review your notes.</li>
+                </ul>
+
+                <h2>Announcements</h2>
+                <p>Keep learning and practice your skills every day!</p>
+            </aside>
+
+        </div>
+    </main>
+
+    <footer id="about">
+        <p>&copy; 2026 LearnHub Student Resources</p>
+        <p>Created for Full Stack Web Development Workshop</p>
+    </footer>
+
+</body>
+</html>
